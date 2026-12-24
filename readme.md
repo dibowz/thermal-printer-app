@@ -6,7 +6,7 @@ No drivers, no server, no cloud, and zero external dependencies. Just open the H
 
 ## Features
 
-* **Single-File & Fully Offline:** Everything (HTML, CSS, SVG logo, and JavaScript) lives in one self-contained file (`Dibowz-Offline-Thermal-Printer-App.html`) with zero network requests.
+* **Single-File & Fully Offline:** Everything (HTML, CSS, SVG logo, and JavaScript) lives in one self-contained file (`app.html`) with zero network requests.
 
 * **3 Connection Modes:**
 
@@ -48,7 +48,7 @@ No drivers, no server, no cloud, and zero external dependencies. Just open the H
 
 1. Download or clone this repository.
 
-2. Open `Dibowz-Offline-Thermal-Printer-App.html` in **Google Chrome**, **Microsoft Edge**, or **Brave**.
+2. Open `app.html` in **Google Chrome**, **Microsoft Edge**, or **Brave**.
 
 3. **Pick an image** (drag-and-drop or click to browse).
 
