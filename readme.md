@@ -1,4 +1,4 @@
-# Dibowz-Offline
+# Dibowz's Offline Thermal Printer Browser App
 
 A 100% offline, single-file web application for printing images and test receipts directly to 58 mm and 80 mm ESC/POS thermal printers—right from your browser.
 
