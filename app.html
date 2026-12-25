@@ -43,7 +43,7 @@
   img, svg { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
 
-  /* ---------- Sticky top (header + status share one sticky block, so no hardcoded offsets) ---------- */
+  /* ---------- Sticky top (header + status share one sticky block) ---------- */
   .sticky-top {
     position: sticky; top: 0; z-index: 100;
   }
@@ -80,6 +80,31 @@
     display: block;
   }
   .brand .label-soft { color: var(--muted); font-weight: 400; font-size: 14px; }
+
+  /* ---------- Language toggle ---------- */
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    overflow: hidden;
+    background: white;
+    flex: none;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    color: var(--muted);
+    min-width: 44px;
+    min-height: 32px;
+  }
+  .lang-toggle button[aria-pressed="true"] { background: var(--text); color: white; }
+  .lang-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
   /* ---------- Status ---------- */
   .status-bar {
@@ -355,7 +380,6 @@
   details summary:hover { color: var(--text); }
   details ul { padding-left: 18px; font-size: 14px; color: var(--text-soft); }
 
-  .beta { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; background:#fff2c4; color:#7a5a00; border-radius:5px; padding:1px 5px; margin-left:2px; }
   .hint-line { font-size:13px; color:var(--muted); margin:12px 0 0; line-height:1.5; }
   .presets-panel, .fav-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
   .presets-panel h3, .fav-panel h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--text); }
@@ -394,7 +418,7 @@
 </head>
 <body>
 
-<div class="picker-hint" id="picker-hint" role="status" aria-live="polite">Choose your printer in the browser dialog ↑</div>
+<div class="picker-hint" id="picker-hint" role="status" aria-live="polite" data-i18n="picker_hint">Choose your printer in the browser dialog ↑</div>
 
 <div class="sticky-top">
   <header class="site-header">
@@ -408,196 +432,532 @@
             <rect x="22" y="36" width="13" height="4" rx="2" fill="#1c1915" opacity="0.55"/>
             <rect x="8" y="12" width="48" height="9" rx="4.5" fill="#9be3bf"/>
           </g>
-          <text x="90" y="53" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5" fill="#1c1915">Dibowz</text>
+          <text x="90" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5" fill="#1c1915">Dibowz</text>
         </svg>
-        <span class="label-soft">Offline Thermal Printer App</span>
+        <span class="label-soft" data-i18n="brand_sub">Offline Thermal Printer App</span>
       </a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-id" data-lang="id" aria-pressed="false">ID</button>
+      </div>
     </nav>
   </header>
 
   <div class="status-bar">
     <div class="status-bar-inner">
-      <div class="status" id="status" role="status" aria-live="polite">Status: Ready (Offline mode). Pick an image and connect your printer below.</div>
+      <div class="status" id="status" role="status" aria-live="polite" data-i18n="status_ready">Status: Ready (Offline mode). Pick an image and connect your printer below.</div>
     </div>
   </div>
 </div>
 
 <main id="content">
   <section class="hero" aria-labelledby="hero-title">
-    <span class="eyebrow"><span class="dot"></span>100% Offline · Single File · Zero External Dependencies</span>
-    <h1 id="hero-title">Print images straight to your thermal receipt printer.</h1>
-    <p class="lede">Self-contained browser app for USB (WebUSB), Bluetooth SPP / COM Port (Web Serial), and BLE thermal printers. Works completely offline.</p>
+    <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">100% Offline · Single File · Zero External Dependencies</span></span>
+    <h1 id="hero-title" data-i18n="hero_title">Print images straight to your thermal receipt printer.</h1>
+    <p class="lede" data-i18n="lede">Self-contained browser app for USB (WebUSB), Bluetooth SPP / COM Port (Web Serial), and BLE thermal printers. Works completely offline.</p>
   </section>
 
   <section id="app" aria-labelledby="app-title">
-    <h2 id="app-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Thermal print app</h2>
+    <h2 id="app-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);" data-i18n="app_title">Thermal print app</h2>
 
     <div class="card">
-      <h2>1 · Pick an image</h2>
+      <h2 data-i18n="sec_pick">1 · Pick an image</h2>
       <label class="drop-zone" id="drop-zone" for="file-input">
         <span class="icon" aria-hidden="true">📷</span>
-        <strong>Drop an image here</strong>
-        <span>or click to choose · PNG, JPG, GIF, WebP</span>
+        <strong data-i18n="drop_title">Drop an image here</strong>
+        <span data-i18n="drop_sub">or click to choose · PNG, JPG, GIF, WebP</span>
         <input type="file" id="file-input" accept="image/*" hidden />
       </label>
       <div class="fav-panel" id="fav-panel">
-        <h3>Favourite images on this device</h3>
-        <p class="hint-line">Saved in this browser only, not on a server. Up to 6 images.</p>
+        <h3 data-i18n="fav_title">Favourite images on this device</h3>
+        <p class="hint-line" data-i18n="fav_hint">Saved in this browser only, not on a server. Up to 6 images.</p>
         <div class="fav-save-row">
-          <label for="fav-name">Name
+          <label for="fav-name"><span data-i18n="name_label">Name</span>
             <input id="fav-name" type="text" maxlength="40" autocomplete="off" />
           </label>
-          <button type="button" id="fav-save" class="btn btn-secondary" disabled>Save this image</button>
+          <button type="button" id="fav-save" class="btn btn-secondary" disabled data-i18n="fav_save">Save this image</button>
         </div>
-        <ul id="fav-list"><li class="preset-empty">No favourite images yet.</li></ul>
+        <ul id="fav-list"><li class="preset-empty" data-i18n="fav_empty">No favourite images yet.</li></ul>
       </div>
     </div>
 
     <div class="card">
-      <h2>2 · Adjust</h2>
+      <h2 data-i18n="sec_adjust">2 · Adjust</h2>
       <div class="settings-grid">
         <div class="field">
-          <label for="width-select">Paper width</label>
+          <label for="width-select" data-i18n="lbl_width">Paper width</label>
           <select id="width-select">
-            <option value="384" selected>58 mm (384 dots) — RPP02N</option>
-            <option value="576">80 mm (576 dots) — POS-8370</option>
-            <option value="512">80 mm narrow (512 dots)</option>
+            <option value="384" selected data-i18n="opt_w58">58 mm (384 dots) — RPP02N</option>
+            <option value="576" data-i18n="opt_w80">80 mm (576 dots) — POS-8370</option>
+            <option value="512" data-i18n="opt_w80n">80 mm narrow (512 dots)</option>
           </select>
         </div>
         <div class="field">
-          <label for="dither-select">Dithering</label>
+          <label for="dither-select" data-i18n="lbl_dither">Dithering</label>
           <select id="dither-select">
-            <option value="floyd-steinberg" selected>Floyd–Steinberg (best photo)</option>
-            <option value="atkinson">Atkinson (lighter)</option>
-            <option value="threshold">Threshold (sharp / line art)</option>
+            <option value="floyd-steinberg" selected data-i18n="opt_fs">Floyd-Steinberg (best photo)</option>
+            <option value="atkinson" data-i18n="opt_atk">Atkinson (lighter)</option>
+            <option value="threshold" data-i18n="opt_thr">Threshold (sharp / line art)</option>
           </select>
         </div>
         <div class="field">
-          <label for="brightness">Brightness <span id="brightness-val">0</span></label>
+          <label for="brightness"><span data-i18n="lbl_bright">Brightness</span> <span id="brightness-val">0</span></label>
           <input type="range" id="brightness" min="-100" max="100" value="0" />
         </div>
         <div class="field">
-          <label for="contrast">Contrast <span id="contrast-val">0</span></label>
+          <label for="contrast"><span data-i18n="lbl_contrast">Contrast</span> <span id="contrast-val">0</span></label>
           <input type="range" id="contrast" min="-100" max="100" value="0" />
         </div>
         <div class="field">
-          <label for="threshold">Threshold (line art only) <span id="threshold-val">128</span></label>
+          <label for="threshold"><span data-i18n="lbl_threshold">Threshold (line art only)</span> <span id="threshold-val">128</span></label>
           <input type="range" id="threshold" min="0" max="255" value="128" />
         </div>
         <div class="field">
-          <label for="feed-lines">Feed lines after print</label>
+          <label for="feed-lines" data-i18n="lbl_feed">Feed lines after print</label>
           <input type="number" id="feed-lines" value="0" min="0" max="20" />
         </div>
         <div class="field">
-          <label class="checkbox"><input type="checkbox" id="cut-after" checked /> Cut paper after print (off for tear-bar)</label>
+          <label class="checkbox"><input type="checkbox" id="cut-after" checked /> <span data-i18n="lbl_cut">Cut paper after print (off for tear-bar)</span></label>
         </div>
         <div class="field">
-          <label class="checkbox"><input type="checkbox" id="invert" /> Invert colors</label>
+          <label class="checkbox"><input type="checkbox" id="invert" /> <span data-i18n="lbl_invert">Invert colors</span></label>
         </div>
       </div>
 
       <details class="advanced" id="advanced">
-        <summary>Advanced Settings</summary>
+        <summary data-i18n="adv_summary">Advanced Settings</summary>
         <div class="settings-grid" style="margin-top:16px">
           <div class="field">
-            <label for="baud-select">Serial baud rate</label>
+            <label for="baud-select" data-i18n="lbl_baud">Serial baud rate</label>
             <select id="baud-select">
-              <option value="9600" selected>9600 (default)</option>
+              <option value="9600" selected data-i18n="opt_baud_def">9600 (default)</option>
               <option value="19200">19200</option>
               <option value="38400">38400</option>
               <option value="57600">57600</option>
               <option value="115200">115200</option>
             </select>
-            <span class="hint-line">Used only for Serial / COM port. Check your printer's manual. Applies on the next connect, not to an open port.</span>
+            <span class="hint-line" data-i18n="baud_hint">Used only for Serial / COM port. Check your printer's manual. Applies on the next connect, not to an open port.</span>
           </div>
         </div>
       </details>
 
       <div class="presets-panel" id="presets-panel">
-        <h3>Saved on this device</h3>
-        <p class="hint-line">Paper width, dithering, brightness, contrast, threshold, invert, feed, cut, baud rate, and last connection type are stored locally in your browser.</p>
+        <h3 data-i18n="saved_title">Saved on this device</h3>
+        <p class="hint-line" data-i18n="saved_hint">Paper width, dithering, brightness, contrast, threshold, invert, feed, cut, baud rate, and last connection type are stored locally in your browser.</p>
         <p id="printer-memory" class="hint-line"></p>
         <div class="preset-save">
-          <label for="preset-name">Preset name
+          <label for="preset-name"><span data-i18n="preset_name">Preset name</span>
             <input id="preset-name" type="text" maxlength="40" autocomplete="off" />
           </label>
-          <button type="button" id="preset-save" class="btn btn-secondary">Save preset</button>
+          <button type="button" id="preset-save" class="btn btn-secondary" data-i18n="preset_save">Save preset</button>
         </div>
-        <ul id="preset-list"><li class="preset-empty">No named presets yet.</li></ul>
+        <ul id="preset-list"><li class="preset-empty" data-i18n="preset_empty">No named presets yet.</li></ul>
         <p id="device-status" class="hint-line" role="status"></p>
-        <button type="button" id="forget-all" class="btn btn-secondary">Forget everything on this device</button>
+        <button type="button" id="forget-all" class="btn btn-secondary" data-i18n="forget_btn">Forget everything on this device</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>3 · Preview</h2>
+      <h2 data-i18n="sec_preview">3 · Preview</h2>
       <div class="preview-wrap">
         <canvas id="preview-canvas" width="384" height="100" aria-label="Print preview"></canvas>
-        <div class="empty-preview" id="empty-preview">Pick an image to see the preview.</div>
+        <div class="empty-preview" id="empty-preview" data-i18n="preview_empty">Pick an image to see the preview.</div>
       </div>
     </div>
 
     <div class="card">
-      <h2>4 · Print</h2>
+      <h2 data-i18n="sec_print">4 · Print</h2>
       <div class="actions">
-        <button id="ble-btn" class="btn btn-primary"><span class="spinner"></span><span class="label">📶 Bluetooth printer</span></button>
-        <button id="connect-btn" class="btn btn-secondary"><span class="spinner"></span><span class="label">🔌 Connect USB printer</span></button>
-        <button id="serial-btn" class="btn btn-secondary"><span class="spinner"></span><span class="label">🔗 Serial / COM port</span></button>
-        <button id="test-btn" class="btn btn-secondary" disabled>Test print (text)</button>
-        <button id="print-btn" class="btn btn-primary" disabled>🖨️ Print image</button>
-        <button id="cut-btn" class="btn btn-secondary" disabled>✂️ Cut paper</button>
-        <button id="download-btn" class="btn btn-secondary" disabled>Download .bin</button>
-        <button id="disconnect-btn" class="btn btn-secondary" disabled>Disconnect</button>
+        <button id="ble-btn" class="btn btn-primary"><span class="spinner"></span><span class="label" data-i18n="btn_ble">📶 Bluetooth printer</span></button>
+        <button id="connect-btn" class="btn btn-secondary"><span class="spinner"></span><span class="label" data-i18n="btn_usb">🔌 Connect USB printer</span></button>
+        <button id="serial-btn" class="btn btn-secondary"><span class="spinner"></span><span class="label" data-i18n="btn_serial">🔗 Serial / COM port</span></button>
+        <button id="test-btn" class="btn btn-secondary" disabled data-i18n="btn_test">Test print (text)</button>
+        <button id="print-btn" class="btn btn-primary" disabled data-i18n="btn_print">🖨️ Print image</button>
+        <button id="cut-btn" class="btn btn-secondary" disabled data-i18n="btn_cut">✂️ Cut paper</button>
+        <button id="download-btn" class="btn btn-secondary" disabled data-i18n="btn_download">Download .bin</button>
+        <button id="disconnect-btn" class="btn btn-secondary" disabled data-i18n="btn_disconnect">Disconnect</button>
       </div>
-      <p class="hint-line">Works in Chrome / Edge / Brave.</p>
+      <p class="hint-line" data-i18n="browsers_hint">Works in Chrome / Edge / Brave.</p>
       <details>
-        <summary>Troubleshooting</summary>
+        <summary data-i18n="ts_summary">Troubleshooting</summary>
         <ul>
-          <li><strong>Web Serial / COM port busy:</strong> Close any other tab or print utility using the port, or switch your Windows driver off the COM port temporarily.</li>
-          <li><strong>Tear-bar printers:</strong> Leave <em>Cut paper after print</em> unchecked and use <em>Feed lines after print = 4–6</em> so paper clears the teeth cleanly without triggering a long feed cycle.</li>
-          <li><strong>Dark mid-grays:</strong> Try <em>Atkinson (lighter)</em> dithering or increase <em>Brightness</em> slightly (+15 to +25).</li>
-          <li><strong>macOS WebUSB:</strong> If the USB dialog is empty or fails, remove any POS printer entry in <em>System Settings → Printers &amp; Scanners</em>, then unplug and replug USB.</li>
+          <li><strong data-i18n="ts1_t">Web Serial / COM port busy:</strong> <span data-i18n="ts1_b">Close any other tab or print utility using the port, or switch your Windows driver off the COM port temporarily.</span></li>
+          <li><strong data-i18n="ts2_t">Serial connects but prints garbage or nothing:</strong> <span data-i18n="ts2_b">The baud rate probably doesn't match the printer. Open Advanced Settings, try the rate in your printer's manual, then reconnect.</span></li>
+          <li><strong data-i18n="ts3_t">Tear-bar printers:</strong> <span data-i18n="ts3_b">Leave <em>Cut paper after print</em> unchecked and use <em>Feed lines after print = 4-6</em> so paper clears the teeth cleanly without triggering a long feed cycle.</span></li>
+          <li><strong data-i18n="ts4_t">Dark mid-grays:</strong> <span data-i18n="ts4_b">Try <em>Atkinson (lighter)</em> dithering or increase <em>Brightness</em> slightly (+15 to +25).</span></li>
+          <li><strong data-i18n="ts5_t">macOS WebUSB:</strong> <span data-i18n="ts5_b">If the USB dialog is empty or fails, remove any POS printer entry in <em>System Settings → Printers &amp; Scanners</em>, then unplug and replug USB.</span></li>
+          <li><strong data-i18n="ts6_t">Threshold slider is dimmed:</strong> <span data-i18n="ts6_b">It only works with Threshold dithering. Select that mode to use it.</span></li>
         </ul>
       </details>
     </div>
   </section>
 
   <section class="section-head" id="how">
-    <h2>How it works</h2>
-    <p>Three steps. No drivers. No internet. Pure browser.</p>
+    <h2 data-i18n="how_title">How it works</h2>
+    <p data-i18n="how_sub">Three steps. No drivers. No internet. Pure browser.</p>
   </section>
 
   <div class="how-mini">
     <div class="step">
       <span class="num">1</span>
-      <h3>Connect your printer</h3>
-      <p>Use USB (WebUSB), paired Bluetooth COM port (Web Serial), or BLE. Any 58 mm or 80 mm ESC/POS printer works.</p>
+      <h3 data-i18n="how1_t">Connect your printer</h3>
+      <p data-i18n="how1_b">Use USB (WebUSB), paired Bluetooth COM port (Web Serial), or BLE. Any 58 mm or 80 mm ESC/POS printer works.</p>
     </div>
     <div class="step">
       <span class="num">2</span>
-      <h3>Open this file in Chrome</h3>
-      <p>Drop in your image and adjust brightness, contrast, and dithering. The preview shows the exact 1-bit dots sent to the head.</p>
+      <h3 data-i18n="how2_t">Open this file in Chrome</h3>
+      <p data-i18n="how2_b">Drop in your image and adjust brightness, contrast, and dithering. The preview shows the exact 1-bit dots sent to the head.</p>
     </div>
     <div class="step">
       <span class="num">3</span>
-      <h3>Click print</h3>
-      <p>ESC/POS commands stream directly to your printer with zero external requests or cloud dependencies.</p>
+      <h3 data-i18n="how3_t">Click print</h3>
+      <p data-i18n="how3_b">ESC/POS commands stream directly to your printer with zero external requests or cloud dependencies.</p>
     </div>
   </div>
 </main>
 
 <footer class="site-footer">
-  Dibowz Thermal Printer (Offline Single-File Build) · <span id="year"></span>
+  <span data-i18n="footer">Dibowz Thermal Printer (Offline Single-File Build)</span> · <span id="year"></span>
 </footer>
 
 <dialog id="forget-dialog" aria-labelledby="forget-title">
-  <h2 id="forget-title">Forget everything stored on this device?</h2>
-  <p>This deletes saved presets, favourite images, and remembered print settings from this browser. It does not remove USB or Bluetooth permissions from Chrome/Edge settings.</p>
+  <h2 id="forget-title" data-i18n="forget_title">Forget everything stored on this device?</h2>
+  <p data-i18n="forget_body">This deletes saved presets, favourite images, and remembered print settings from this browser. It does not remove USB or Bluetooth permissions from Chrome/Edge settings.</p>
   <form method="dialog" class="dialog-actions">
-    <button type="submit" class="btn btn-secondary" value="cancel" autofocus>Cancel</button>
-    <button type="submit" class="btn btn-primary" value="forget">Forget everything</button>
+    <button type="submit" class="btn btn-secondary" value="cancel" autofocus data-i18n="forget_cancel">Cancel</button>
+    <button type="submit" class="btn btn-primary" value="forget" data-i18n="forget_confirm">Forget everything</button>
   </form>
 </dialog>
+
+<script>
+/* ---------- i18n ---------- */
+(() => {
+'use strict';
+const STRINGS = {
+  en: {
+    test_line: 'Offline test print', btn_remove: 'Remove', m_saved_image: 'Saved image',
+    picker_hint: 'Choose your printer in the browser dialog ↑',
+    brand_sub: 'Offline Thermal Printer App',
+    status_ready: 'Status: Ready (Offline mode). Pick an image and connect your printer below.',
+    eyebrow: '100% Offline · Single File · Zero External Dependencies',
+    hero_title: 'Print images straight to your thermal receipt printer.',
+    lede: 'Self-contained browser app for USB (WebUSB), Bluetooth SPP / COM Port (Web Serial), and BLE thermal printers. Works completely offline.',
+    app_title: 'Thermal print app',
+    sec_pick: '1 · Pick an image',
+    drop_title: 'Drop an image here',
+    drop_sub: 'or click to choose · PNG, JPG, GIF, WebP',
+    fav_title: 'Favourite images on this device',
+    fav_hint: 'Saved in this browser only, not on a server. Up to 6 images.',
+    name_label: 'Name',
+    fav_save: 'Save this image',
+    fav_empty: 'No favourite images yet.',
+    sec_adjust: '2 · Adjust',
+    lbl_width: 'Paper width',
+    lbl_dither: 'Dithering',
+    opt_w58: '58 mm (384 dots) — RPP02N',
+    opt_w80: '80 mm (576 dots) — POS-8370',
+    opt_w80n: '80 mm narrow (512 dots)',
+    opt_fs: 'Floyd-Steinberg (best photo)',
+    opt_atk: 'Atkinson (lighter)',
+    opt_thr: 'Threshold (sharp / line art)',
+    lbl_bright: 'Brightness',
+    lbl_contrast: 'Contrast',
+    lbl_threshold: 'Threshold (line art only)',
+    lbl_feed: 'Feed lines after print',
+    lbl_cut: 'Cut paper after print (off for tear-bar)',
+    lbl_invert: 'Invert colors',
+    adv_summary: 'Advanced Settings',
+    lbl_baud: 'Serial baud rate',
+    opt_baud_def: '9600 (default)',
+    baud_hint: "Used only for Serial / COM port. Check your printer's manual. Applies on the next connect, not to an open port.",
+    saved_title: 'Saved on this device',
+    saved_hint: 'Paper width, dithering, brightness, contrast, threshold, invert, feed, cut, baud rate, and last connection type are stored locally in your browser.',
+    preset_name: 'Preset name',
+    preset_save: 'Save preset',
+    preset_empty: 'No named presets yet.',
+    forget_btn: 'Forget everything on this device',
+    sec_preview: '3 · Preview',
+    preview_empty: 'Pick an image to see the preview.',
+    sec_print: '4 · Print',
+    btn_ble: '📶 Bluetooth printer',
+    btn_usb: '🔌 Connect USB printer',
+    btn_serial: '🔗 Serial / COM port',
+    btn_test: 'Test print (text)',
+    btn_print: '🖨️ Print image',
+    btn_cut: '✂️ Cut paper',
+    btn_download: 'Download .bin',
+    btn_disconnect: 'Disconnect',
+    browsers_hint: 'Works in Chrome / Edge / Brave.',
+    ts_summary: 'Troubleshooting',
+    ts1_t: 'Web Serial / COM port busy:', ts1_b: 'Close any other tab or print utility using the port, or switch your Windows driver off the COM port temporarily.',
+    ts2_t: 'Serial connects but prints garbage or nothing:', ts2_b: "The baud rate probably doesn't match the printer. Open Advanced Settings, try the rate in your printer's manual, then reconnect.",
+    ts3_t: 'Tear-bar printers:', ts3_b: 'Leave <em>Cut paper after print</em> unchecked and use <em>Feed lines after print = 4-6</em> so paper clears the teeth cleanly without triggering a long feed cycle.',
+    ts4_t: 'Dark mid-grays:', ts4_b: 'Try <em>Atkinson (lighter)</em> dithering or increase <em>Brightness</em> slightly (+15 to +25).',
+    ts5_t: 'macOS WebUSB:', ts5_b: 'If the USB dialog is empty or fails, remove any POS printer entry in <em>System Settings → Printers &amp; Scanners</em>, then unplug and replug USB.',
+    ts6_t: 'Threshold slider is dimmed:', ts6_b: 'It only works with Threshold dithering. Select that mode to use it.',
+    how_title: 'How it works',
+    how_sub: 'Three steps. No drivers. No internet. Pure browser.',
+    how1_t: 'Connect your printer',
+    how1_b: 'Use USB (WebUSB), paired Bluetooth COM port (Web Serial), or BLE. Any 58 mm or 80 mm ESC/POS printer works.',
+    how2_t: 'Open this file in Chrome',
+    how2_b: 'Drop in your image and adjust brightness, contrast, and dithering. The preview shows the exact 1-bit dots sent to the head.',
+    how3_t: 'Click print',
+    how3_b: 'ESC/POS commands stream directly to your printer with zero external requests or cloud dependencies.',
+    footer: 'Dibowz Thermal Printer (Offline Single-File Build)',
+    forget_title: 'Forget everything stored on this device?',
+    forget_body: 'This deletes saved presets, favourite images, and remembered print settings from this browser. It does not remove USB or Bluetooth permissions from Chrome/Edge settings.',
+    forget_cancel: 'Cancel',
+    forget_confirm: 'Forget everything',
+    // runtime messages
+    m_no_image: 'That doesn\'t look like an image.',
+    m_decode_fail: 'Could not decode that image.',
+    m_loaded: 'Loaded: {name} ({w}×{h})',
+    m_saved_loaded: 'Loaded {name} from this device ({w}×{h}).',
+    m_saved_read_fail: 'Could not read that saved image.',
+    m_no_bt: 'This browser does not support Web Bluetooth. Use Chrome or Edge on Windows, macOS, ChromeOS or Android.',
+    m_bt_opening: 'Opening Bluetooth picker… choose your printer (e.g., GB01, GB02, GT01, MX05…).',
+    m_bt_connecting: 'Connecting to {name}…',
+    m_bt_connected: 'Connected via Bluetooth to {name} ({mode}).',
+    m_mode_cat: 'cat printer mode, 58 mm / 384 dots',
+    m_mode_escpos: 'ESC/POS mode',
+    m_bt_nopick: 'No Bluetooth device was picked.',
+    m_bt_fail: 'Bluetooth connect failed: {msg}',
+    m_bt_printer: 'Bluetooth printer',
+    m_bt_gone: 'Bluetooth printer disconnected.',
+    m_no_serial: 'This browser does not support Web Serial. Use Chrome, Edge, or Brave on desktop.',
+    m_serial_opening: 'Opening Serial / COM port picker… choose your printer outgoing COM port.',
+    m_serial_ok: 'Connected via Serial / COM port ({baud} baud). Ready to send raw ESC/POS.',
+    m_serial_nopick: 'No COM port was picked.',
+    m_serial_fail: 'Serial connect failed: {msg}',
+    m_serial_notw: 'Serial port is not writable.',
+    m_printing_pct: 'Printing over Bluetooth… {pct}%',
+    m_no_usb: 'This browser does not support WebUSB. Use Chrome, Edge, or Brave.',
+    m_usb_opening: 'Opening USB device picker… ↑ look at the top of the Chrome window.',
+    m_usb_nopick: 'No device was picked from the dialog.',
+    m_usb_fail: 'Connect failed: {msg}',
+    m_usb_ok: 'Connected to {name}',
+    m_no_endpoint: 'No bulk OUT endpoint found on this device.',
+    m_not_connected: 'Not connected.',
+    m_transfer: 'Transfer status: {s}',
+    m_pick_img: 'Pick an image first.',
+    m_connect_first: 'Connect a printer first.',
+    m_sending_img_bt: 'Sending image to Bluetooth printer…',
+    m_print_sent: 'Print sent ✓',
+    m_preparing: 'Preparing image…',
+    m_sending_bytes: 'Sending {n} bytes to printer…',
+    m_print_fail: 'Print failed: {msg}',
+    m_test_sending: 'Sending test print…',
+    m_test_sent: 'Test sent ✓',
+    m_test_fail: 'Test failed: {msg}',
+    m_cat_nocut: 'Cat printers have no cutter — tear the paper off.',
+    m_cut_sent: 'Cut command sent ✓',
+    m_cut_fail: 'Cut failed: {msg}',
+    m_downloaded: 'Downloaded dibowz-print-job.bin ({n} bytes).',
+    m_disconnected: 'Disconnected.',
+    m_no_api: '⚠️ This browser does not expose WebUSB, Web Serial, or Web Bluetooth. Open this file in Chrome, Edge, or Brave.',
+    m_applied_preset: 'Applied preset “{name}”.',
+    m_removed_preset: 'Removed preset “{name}”.',
+    m_type_preset: 'Type a name for this preset.',
+    m_max_presets: 'You can keep {n} presets.',
+    m_saved_preset: 'Saved preset “{name}” on this device.',
+    m_save_preset_fail: 'Could not save preset.',
+    m_remove_img_fail: 'Could not remove that image.',
+    m_loaded_device: 'Loaded “{name}” from this device.',
+    m_no_fav: 'No favourite images yet.',
+    m_cant_store_img: 'This browser cannot store images on the device.',
+    m_pick_first: 'Pick an image first.',
+    m_type_img_name: 'Type a name for this image.',
+    m_read_img_fail: 'Could not read that image.',
+    m_max_favs: 'You can keep {n} favourite images.',
+    m_saved_fav: 'Saved “{name}” on this device.',
+    m_save_img_fail: 'Could not save that image.',
+    m_forgot: 'Forgot presets, favourite images, and remembered settings.',
+    m_no_ls: 'This browser is blocking local storage. Printing still works.',
+    m_refuse_store: 'This browser refused to store settings.',
+    m_last_usb: 'Last connection on this device: USB.',
+    m_last_ble: 'Last connection on this device: Bluetooth.',
+    m_last_serial: 'Last connection on this device: Serial / COM port.',
+    m_confirm_delete: 'Delete all saved data from this browser?',
+  },
+  id: {
+    test_line: 'Tes cetak offline', btn_remove: 'Hapus', m_saved_image: 'Gambar tersimpan',
+    picker_hint: 'Pilih printer Anda di dialog browser ↑',
+    brand_sub: 'Aplikasi Printer Thermal Offline',
+    status_ready: 'Status: Siap (mode offline). Pilih gambar dan hubungkan printer Anda di bawah.',
+    eyebrow: '100% Offline · Satu File · Tanpa Dependensi Eksternal',
+    hero_title: 'Cetak gambar langsung ke printer struk thermal Anda.',
+    lede: 'Aplikasi browser mandiri untuk printer thermal USB (WebUSB), Bluetooth SPP / COM Port (Web Serial), dan BLE. Berfungsi sepenuhnya offline.',
+    app_title: 'Aplikasi cetak thermal',
+    sec_pick: '1 · Pilih gambar',
+    drop_title: 'Letakkan gambar di sini',
+    drop_sub: 'atau klik untuk memilih · PNG, JPG, GIF, WebP',
+    fav_title: 'Gambar favorit di perangkat ini',
+    fav_hint: 'Disimpan hanya di browser ini, tidak di server. Maksimal 6 gambar.',
+    name_label: 'Nama',
+    fav_save: 'Simpan gambar ini',
+    fav_empty: 'Belum ada gambar favorit.',
+    sec_adjust: '2 · Atur',
+    lbl_width: 'Lebar kertas',
+    lbl_dither: 'Dithering',
+    opt_w58: '58 mm (384 titik) — RPP02N',
+    opt_w80: '80 mm (576 titik) — POS-8370',
+    opt_w80n: '80 mm sempit (512 titik)',
+    opt_fs: 'Floyd-Steinberg (terbaik untuk foto)',
+    opt_atk: 'Atkinson (lebih terang)',
+    opt_thr: 'Ambang batas (tajam / garis)',
+    lbl_bright: 'Kecerahan',
+    lbl_contrast: 'Kontras',
+    lbl_threshold: 'Ambang batas (hanya untuk garis)',
+    lbl_feed: 'Baris gulung setelah cetak',
+    lbl_cut: 'Potong kertas setelah cetak (matikan untuk tear-bar)',
+    lbl_invert: 'Balik warna',
+    adv_summary: 'Pengaturan Lanjutan',
+    lbl_baud: 'Baud rate serial',
+    opt_baud_def: '9600 (default)',
+    baud_hint: 'Hanya dipakai untuk Serial / COM port. Periksa buku panduan printer Anda. Berlaku saat koneksi berikutnya, bukan untuk port yang sudah terbuka.',
+    saved_title: 'Tersimpan di perangkat ini',
+    saved_hint: 'Lebar kertas, dithering, kecerahan, kontras, ambang batas, balik warna, baris gulung, potong, baud rate, dan jenis koneksi terakhir disimpan secara lokal di browser Anda.',
+    preset_name: 'Nama preset',
+    preset_save: 'Simpan preset',
+    preset_empty: 'Belum ada preset bernama.',
+    forget_btn: 'Hapus semua data di perangkat ini',
+    sec_preview: '3 · Pratinjau',
+    preview_empty: 'Pilih gambar untuk melihat pratinjau.',
+    sec_print: '4 · Cetak',
+    btn_ble: '📶 Printer Bluetooth',
+    btn_usb: '🔌 Hubungkan printer USB',
+    btn_serial: '🔗 Serial / COM port',
+    btn_test: 'Tes cetak (teks)',
+    btn_print: '🖨️ Cetak gambar',
+    btn_cut: '✂️ Potong kertas',
+    btn_download: 'Unduh .bin',
+    btn_disconnect: 'Putuskan',
+    browsers_hint: 'Berfungsi di Chrome / Edge / Brave.',
+    ts_summary: 'Pemecahan masalah',
+    ts1_t: 'Web Serial / COM port sibuk:', ts1_b: 'Tutup tab atau utilitas cetak lain yang memakai port tersebut, atau sementara matikan driver Windows pada COM port.',
+    ts2_t: 'Serial tersambung tetapi hasil cetak kacau atau kosong:', ts2_b: 'Baud rate kemungkinan tidak sesuai dengan printer. Buka Pengaturan Lanjutan, coba baud rate dari buku panduan printer, lalu sambungkan ulang.',
+    ts3_t: 'Printer tear-bar:', ts3_b: 'Biarkan <em>Potong kertas setelah cetak</em> tidak dicentang dan gunakan <em>Baris gulung setelah cetak = 4-6</em> agar kertas lepas dari gigi sobekan dengan rapi tanpa memicu gulungan panjang.',
+    ts4_t: 'Abu-abu gelap:', ts4_b: 'Coba dithering <em>Atkinson (lebih terang)</em> atau naikkan <em>Kecerahan</em> sedikit (+15 sampai +25).',
+    ts5_t: 'WebUSB di macOS:', ts5_b: 'Jika dialog USB kosong atau gagal, hapus entri printer POS di <em>Pengaturan Sistem → Printer &amp; Pemindai</em>, lalu cabut dan colokkan kembali USB.',
+    ts6_t: 'Slider ambang batas diredupkan:', ts6_b: 'Slider hanya berfungsi dengan dithering Ambang batas. Pilih mode itu untuk menggunakannya.',
+    how_title: 'Cara kerjanya',
+    how_sub: 'Tiga langkah. Tanpa driver. Tanpa internet. Murni browser.',
+    how1_t: 'Hubungkan printer Anda',
+    how1_b: 'Gunakan USB (WebUSB), COM Bluetooth yang sudah dipasangkan (Web Serial), atau BLE. Printer ESC/POS 58 mm atau 80 mm mana pun dapat digunakan.',
+    how2_t: 'Buka file ini di Chrome',
+    how2_b: 'Masukkan gambar Anda dan atur kecerahan, kontras, dan dithering. Pratinjau menampilkan titik 1-bit yang sebenarnya dikirim ke kepala cetak.',
+    how3_t: 'Klik cetak',
+    how3_b: 'Perintah ESC/POS dikirim langsung ke printer tanpa permintaan eksternal atau ketergantungan cloud.',
+    footer: 'Dibowz Thermal Printer (Build File Tunggal Offline)',
+    forget_title: 'Hapus semua data yang tersimpan di perangkat ini?',
+    forget_body: 'Ini menghapus preset tersimpan, gambar favorit, dan pengaturan cetak dari browser ini. Izin USB atau Bluetooth di pengaturan Chrome/Edge tidak ikut dihapus.',
+    forget_cancel: 'Batal',
+    forget_confirm: 'Hapus semua',
+    m_no_image: 'Itu tampaknya bukan gambar.',
+    m_decode_fail: 'Gambar tidak dapat dibaca.',
+    m_loaded: 'Dimuat: {name} ({w}×{h})',
+    m_saved_loaded: 'Gambar {name} dari perangkat ini dimuat ({w}×{h}).',
+    m_saved_read_fail: 'Gambar tersimpan tidak dapat dibaca.',
+    m_no_bt: 'Browser ini tidak mendukung Web Bluetooth. Gunakan Chrome atau Edge di Windows, macOS, ChromeOS, atau Android.',
+    m_bt_opening: 'Membuka pemilih Bluetooth… pilih printer Anda (misalnya GB01, GB02, GT01, MX05…).',
+    m_bt_connecting: 'Menghubungkan ke {name}…',
+    m_bt_connected: 'Terhubung via Bluetooth ke {name} ({mode}).',
+    m_mode_cat: 'mode printer cat, 58 mm / 384 titik',
+    m_mode_escpos: 'mode ESC/POS',
+    m_bt_nopick: 'Tidak ada perangkat Bluetooth yang dipilih.',
+    m_bt_fail: 'Koneksi Bluetooth gagal: {msg}',
+    m_bt_printer: 'printer Bluetooth',
+    m_bt_gone: 'Printer Bluetooth terputus.',
+    m_no_serial: 'Browser ini tidak mendukung Web Serial. Gunakan Chrome, Edge, atau Brave di desktop.',
+    m_serial_opening: 'Membuka pemilih Serial / COM port… pilih COM port keluar printer Anda.',
+    m_serial_ok: 'Terhubung via Serial / COM port ({baud} baud). Siap mengirim ESC/POS mentah.',
+    m_serial_nopick: 'Tidak ada COM port yang dipilih.',
+    m_serial_fail: 'Koneksi serial gagal: {msg}',
+    m_serial_notw: 'Port serial tidak dapat ditulis.',
+    m_printing_pct: 'Mencetak via Bluetooth… {pct}%',
+    m_no_usb: 'Browser ini tidak mendukung WebUSB. Gunakan Chrome, Edge, atau Brave.',
+    m_usb_opening: 'Membuka pemilih perangkat USB… ↑ lihat bagian atas jendela Chrome.',
+    m_usb_nopick: 'Tidak ada perangkat yang dipilih dari dialog.',
+    m_usb_fail: 'Koneksi gagal: {msg}',
+    m_usb_ok: 'Terhubung ke {name}',
+    m_no_endpoint: 'Endpoint bulk OUT tidak ditemukan pada perangkat ini.',
+    m_not_connected: 'Belum terhubung.',
+    m_transfer: 'Status transfer: {s}',
+    m_pick_img: 'Pilih gambar terlebih dahulu.',
+    m_connect_first: 'Hubungkan printer terlebih dahulu.',
+    m_sending_img_bt: 'Mengirim gambar ke printer Bluetooth…',
+    m_print_sent: 'Cetakan terkirim ✓',
+    m_preparing: 'Menyiapkan gambar…',
+    m_sending_bytes: 'Mengirim {n} byte ke printer…',
+    m_print_fail: 'Cetak gagal: {msg}',
+    m_test_sending: 'Mengirim tes cetak…',
+    m_test_sent: 'Tes terkirim ✓',
+    m_test_fail: 'Tes gagal: {msg}',
+    m_cat_nocut: 'Printer cat tidak memiliki pemotong — sobek kertas secara manual.',
+    m_cut_sent: 'Perintah potong terkirim ✓',
+    m_cut_fail: 'Pemotongan gagal: {msg}',
+    m_downloaded: 'Diunduh dibowz-print-job.bin ({n} byte).',
+    m_disconnected: 'Terputus.',
+    m_no_api: '⚠️ Browser ini tidak menyediakan WebUSB, Web Serial, atau Web Bluetooth. Buka file ini di Chrome, Edge, atau Brave.',
+    m_applied_preset: 'Preset “{name}” diterapkan.',
+    m_removed_preset: 'Preset “{name}” dihapus.',
+    m_type_preset: 'Ketik nama untuk preset ini.',
+    m_max_presets: 'Anda dapat menyimpan {n} preset.',
+    m_saved_preset: 'Preset “{name}” disimpan di perangkat ini.',
+    m_save_preset_fail: 'Preset tidak dapat disimpan.',
+    m_remove_img_fail: 'Gambar tersebut tidak dapat dihapus.',
+    m_loaded_device: 'Gambar “{name}” dari perangkat ini dimuat.',
+    m_no_fav: 'Belum ada gambar favorit.',
+    m_cant_store_img: 'Browser ini tidak dapat menyimpan gambar di perangkat.',
+    m_pick_first: 'Pilih gambar terlebih dahulu.',
+    m_type_img_name: 'Ketik nama untuk gambar ini.',
+    m_read_img_fail: 'Gambar tidak dapat dibaca.',
+    m_max_favs: 'Anda dapat menyimpan {n} gambar favorit.',
+    m_saved_fav: '“{name}” disimpan di perangkat ini.',
+    m_save_img_fail: 'Gambar tidak dapat disimpan.',
+    m_forgot: 'Preset, gambar favorit, dan pengaturan yang diingat telah dihapus.',
+    m_no_ls: 'Browser ini memblokir penyimpanan lokal. Pencetakan tetap berfungsi.',
+    m_refuse_store: 'Browser ini menolak menyimpan pengaturan.',
+    m_last_usb: 'Koneksi terakhir di perangkat ini: USB.',
+    m_last_ble: 'Koneksi terakhir di perangkat ini: Bluetooth.',
+    m_last_serial: 'Koneksi terakhir di perangkat ini: Serial / COM port.',
+    m_confirm_delete: 'Hapus semua data tersimpan dari browser ini?',
+  }
+};
+
+const LANG_KEY = 'dibowz:lang';
+let currentLang = 'en';
+function t(key, vars) {
+  let s = (STRINGS[currentLang] && STRINGS[currentLang][key]) || STRINGS.en[key] || key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+function applyLang(lang) {
+  currentLang = lang === 'id' ? 'id' : 'en';
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (/<[a-z][\s\S]*>/i.test(val)) el.innerHTML = val; else el.textContent = val;
+  });
+  document.getElementById('lang-en').setAttribute('aria-pressed', String(currentLang === 'en'));
+  document.getElementById('lang-id').setAttribute('aria-pressed', String(currentLang === 'id'));
+  document.dispatchEvent(new CustomEvent('dibowz:lang', { detail: { lang: currentLang } }));
+}
+function setLang(lang) {
+  applyLang(lang);
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+}
+window.dibowzT = t;
+window.dibowzSetLang = setLang;
+window.dibowzGetLang = () => currentLang;
+let saved = null;
+try { saved = localStorage.getItem(LANG_KEY); } catch (_) {}
+applyLang(saved === 'id' ? 'id' : 'en');
+document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+document.getElementById('lang-id').addEventListener('click', () => setLang('id'));
+})();
+</script>
 
 <script>
 (() => {
@@ -605,6 +965,7 @@
 
 // --- DOM ---
 const $ = (id) => document.getElementById(id);
+const t = (k, v) => window.dibowzT(k, v);
 const dropZone   = $('drop-zone');
 const fileInput  = $('file-input');
 const widthSel   = $('width-select');
@@ -632,6 +993,7 @@ const disconnectBtn = $('disconnect-btn');
 
 // --- State ---
 let sourceImage = null;
+let lastStatus = null; // { key, vars, kind } so status re-renders on language switch
 let printerDev  = null;
 let printerEp   = null;
 let printerIf   = null;
@@ -642,10 +1004,21 @@ const isConnected = () => !!printerDev || !!serialPort || !!ble;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 // --- Utilities ---
-function setStatus(msg, kind = '') {
-  status.className = 'status' + (kind ? ' ' + kind : '');
-  status.textContent = msg;
+// setStatus accepts either a translation key (with vars) or raw text.
+function setStatus(keyOrText, kindOrVars, maybeKind) {
+  let vars = null, kind = '';
+  if (typeof kindOrVars === 'string' && (maybeKind === undefined)) kind = kindOrVars;
+  else { vars = kindOrVars || null; kind = maybeKind || ''; }
+  lastStatus = { key: keyOrText, vars, kind };
+  renderStatus();
 }
+function renderStatus() {
+  if (!lastStatus) return;
+  status.className = 'status' + (lastStatus.kind ? ' ' + lastStatus.kind : '');
+  status.textContent = lastStatus.key.startsWith('raw:') ? lastStatus.key.slice(4) : t(lastStatus.key, lastStatus.vars);
+}
+document.addEventListener('dibowz:lang', renderStatus);
+
 function setLiveValue(rangeEl, labelEl) {
   const update = () => { labelEl.textContent = rangeEl.value; };
   rangeEl.addEventListener('input', update);
@@ -717,10 +1090,10 @@ async function bleRawWrite(chunk) {
   else await c.writeValue(chunk);
 }
 async function bleWrite(bytes) {
-  if (!ble) throw new Error('Not connected.');
+  if (!ble) throw new Error(t('m_not_connected'));
   for (let i = 0; i < bytes.length; ) {
     while (ble && ble.paused) await sleep(40);
-    if (!ble) throw new Error('Printer disconnected.');
+    if (!ble) throw new Error(t('m_bt_gone'));
     const slice = bytes.subarray(i, Math.min(i + ble.chunk, bytes.length));
     try { await bleRawWrite(slice); }
     catch (err) {
@@ -734,14 +1107,14 @@ async function bleWrite(bytes) {
 
 async function connectBle() {
   if (!navigator.bluetooth) {
-    setStatus('This browser does not support Web Bluetooth. Use Chrome or Edge on Windows, macOS, ChromeOS or Android.', 'err');
+    setStatus('m_no_bt', 'err');
     return;
   }
   bleBtn.classList.add('loading');
   try {
-    setStatus('Opening Bluetooth picker… choose your printer (e.g., GB01, GB02, GT01, MX05…).');
+    setStatus('m_bt_opening');
     const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SERVICES });
-    setStatus('Connecting to ' + (device.name || 'Bluetooth printer') + '…');
+    setStatus('m_bt_connecting', { name: device.name || t('m_bt_printer') });
     const server = await device.gatt.connect();
     let char = null, notify = null, mode = 'escpos';
     try {
@@ -774,13 +1147,13 @@ async function connectBle() {
       widthSel.value = '384';
       widthSel.dispatchEvent(new Event('change'));
     }
-    setStatus(`Connected via Bluetooth to ${device.name || 'printer'} (${mode === 'cat' ? 'cat printer mode, 58 mm / 384 dots' : 'ESC/POS mode'}).`, 'ok');
+    setStatus('m_bt_connected', { name: device.name || t('m_bt_printer'), mode: mode === 'cat' ? t('m_mode_cat') : t('m_mode_escpos') }, 'ok');
     window.dibowzPrinterType = 'ble';
     document.dispatchEvent(new CustomEvent('dibowz:printer', { detail: { type: 'ble' } }));
     syncButtons();
   } catch (err) {
-    if (err.name === 'NotFoundError') setStatus('No Bluetooth device was picked.', 'warn');
-    else setStatus('Bluetooth connect failed: ' + err.message, 'err');
+    if (err.name === 'NotFoundError') setStatus('m_bt_nopick', 'warn');
+    else setStatus('m_bt_fail', { msg: err.message }, 'err');
     ble = null;
   } finally {
     bleBtn.classList.remove('loading');
@@ -790,36 +1163,36 @@ function onBleGone() {
   if (!ble) return;
   ble = null;
   syncButtons();
-  setStatus('Bluetooth printer disconnected.', 'warn');
+  setStatus('m_bt_gone', 'warn');
 }
 
 // --- Web Serial ---
 async function connectSerial() {
   if (!('serial' in navigator)) {
-    setStatus('This browser does not support Web Serial. Use Chrome, Edge, or Brave on desktop.', 'err');
+    setStatus('m_no_serial', 'err');
     return;
   }
   serialBtn.classList.add('loading');
   try {
-    setStatus('Opening Serial / COM port picker… choose your printer outgoing COM port.');
+    setStatus('m_serial_opening');
     const port = await navigator.serial.requestPort();
     const baud = parseInt(baudSel.value, 10) || 9600;
     await port.open({ baudRate: baud });
     serialPort = port;
-    setStatus(`Connected via Serial / COM port (${baud} baud). Ready to send raw ESC/POS.`, 'ok');
+    setStatus('m_serial_ok', { baud }, 'ok');
     window.dibowzPrinterType = 'serial';
     document.dispatchEvent(new CustomEvent('dibowz:printer', { detail: { type: 'serial' } }));
     syncButtons();
   } catch (err) {
-    if (err.name === 'NotFoundError') setStatus('No COM port was picked.', 'warn');
-    else setStatus('Serial connect failed: ' + err.message, 'err');
+    if (err.name === 'NotFoundError') setStatus('m_serial_nopick', 'warn');
+    else setStatus('m_serial_fail', { msg: err.message }, 'err');
   } finally {
     serialBtn.classList.remove('loading');
   }
 }
 
 async function serialWrite(bytes) {
-  if (!serialPort || !serialPort.writable) throw new Error('Serial port is not writable.');
+  if (!serialPort || !serialPort.writable) throw new Error(t('m_serial_notw'));
   const writer = serialPort.writable.getWriter();
   const CHUNK = 512;
   try {
@@ -848,7 +1221,7 @@ async function catPrintRows(rows, feed) {
   for (let i = 0; i < rows.length; i += BATCH) {
     const pk = rows.slice(i, i + BATCH).map(r => CAT.line(r));
     await bleWrite(concatBytes(...pk));
-    if (i % 64 === 0) setStatus(`Printing over Bluetooth… ${Math.round(i / rows.length * 100)}%`);
+    if (i % 64 === 0) setStatus('raw:' + t('m_printing_pct', { pct: Math.round(i / rows.length * 100) }));
   }
   await bleWrite(concatBytes(CAT.speed(8), CAT.feed(Math.max(0, feed) * 24 + 16), CAT.latticeEnd(), CAT.getState()));
 }
@@ -862,8 +1235,8 @@ async function catTestPrint() {
   const x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, 384, 150); x.fillStyle = '#000'; x.textAlign = 'center';
   x.font = 'bold 44px system-ui, sans-serif'; x.fillText('Dibowz', 192, 56);
-  x.font = '22px system-ui, sans-serif'; x.fillText('Offline test print', 192, 96);
-  x.font = '18px system-ui, sans-serif'; x.fillText(new Date().toLocaleString(), 192, 132);
+  x.font = '22px system-ui, sans-serif'; x.fillText(t('test_line'), 192, 96);
+  x.font = '18px system-ui, sans-serif'; x.fillText(new Date().toLocaleString(window.dibowzGetLang() === 'id' ? 'id-ID' : 'en-US'), 192, 132);
   const d = x.getImageData(0, 0, 384, 150).data;
   const mono = new Uint8Array(384 * 150);
   for (let i = 0; i < mono.length; i++) mono[i] = d[i * 4] < 128 ? 1 : 0;
@@ -873,7 +1246,7 @@ async function catTestPrint() {
 // --- File handling ---
 function loadFile(file) {
   if (!file || !file.type.startsWith('image/')) {
-    setStatus("That doesn't look like an image.", 'err');
+    setStatus('m_no_image', 'err');
     return;
   }
   const reader = new FileReader();
@@ -883,10 +1256,10 @@ function loadFile(file) {
       sourceImage = img;
       emptyPrev.style.display = 'none';
       renderPreview();
-      setStatus(`Loaded: ${file.name} (${img.naturalWidth}×${img.naturalHeight})`, 'ok');
+      setStatus('m_loaded', { name: file.name, w: img.naturalWidth, h: img.naturalHeight }, 'ok');
       document.dispatchEvent(new CustomEvent('dibowz:image', { detail: { name: file.name } }));
     };
-    img.onerror = () => setStatus('Could not decode that image.', 'err');
+    img.onerror = () => setStatus('m_decode_fail', 'err');
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
@@ -941,8 +1314,8 @@ function processImage() {
   }
 
   const method = ditherSel.value;
-  const t = parseInt(threshold.value, 10);
-  const mono = ditherToMono(gray, targetW, targetH, method, t);
+  const tv = parseInt(threshold.value, 10);
+  const mono = ditherToMono(gray, targetW, targetH, method, tv);
 
   const widthBytes = Math.ceil(targetW / 8);
   const bits = new Uint8Array(widthBytes * targetH);
@@ -1057,8 +1430,8 @@ function buildTextTestJob() {
     new Uint8Array([ESC, 0x21, 0x30]),
     enc.encode("Dibowz\n"),
     new Uint8Array([ESC, 0x21, 0x00]),
-    enc.encode("Offline Thermal Print\n"),
-    enc.encode(new Date().toLocaleString() + "\n"),
+    enc.encode(t('test_line') + "\n"),
+    enc.encode(new Date().toLocaleString(window.dibowzGetLang() === 'id' ? 'id-ID' : 'en-US') + "\n"),
     cmdFeed(parseInt(feedLines.value, 10) || 4),
     cutAfter.checked ? cmdCutFeed(3) : new Uint8Array(),
   );
@@ -1067,12 +1440,12 @@ function buildTextTestJob() {
 // --- WebUSB ---
 async function connect() {
   if (!('usb' in navigator)) {
-    setStatus('This browser does not support WebUSB. Use Chrome, Edge, or Brave.', 'err');
+    setStatus('m_no_usb', 'err');
     return;
   }
   connectBtn.classList.add('loading');
   try {
-    setStatus('Opening USB device picker… ↑ look at the top of the Chrome window.');
+    setStatus('m_usb_opening');
     if (pickerHint) pickerHint.classList.add('show');
     const dev = await navigator.usb.requestDevice({ filters: [] });
     if (pickerHint) pickerHint.classList.remove('show');
@@ -1089,24 +1462,21 @@ async function connect() {
       else if (bestIface === null) { bestIface = iface.interfaceNumber; bestEp = out.endpointNumber; }
     }
     if (ifaceNumber === null) { ifaceNumber = bestIface; epNumber = bestEp; }
-    if (ifaceNumber === null) throw new Error('No bulk OUT endpoint found on this device.');
+    if (ifaceNumber === null) throw new Error(t('m_no_endpoint'));
 
     await dev.claimInterface(ifaceNumber);
     printerDev = dev; printerIf = ifaceNumber; printerEp = epNumber;
 
     const name = `${dev.manufacturerName || 'Unknown'} ${dev.productName || ''}`.trim()
                + ` (VID ${dev.vendorId.toString(16).padStart(4,'0')} / PID ${dev.productId.toString(16).padStart(4,'0')})`;
-    setStatus('Connected to ' + name, 'ok');
+    setStatus('m_usb_ok', { name }, 'ok');
     window.dibowzPrinterType = 'usb';
     document.dispatchEvent(new CustomEvent('dibowz:printer', { detail: { type: 'usb' } }));
     syncButtons();
   } catch (err) {
     if (pickerHint) pickerHint.classList.remove('show');
-    if (err.name === 'NotFoundError') {
-      setStatus('No device was picked from the dialog.', 'warn');
-    } else {
-      setStatus('Connect failed: ' + err.message, 'err');
-    }
+    if (err.name === 'NotFoundError') setStatus('m_usb_nopick', 'warn');
+    else setStatus('m_usb_fail', { msg: err.message }, 'err');
   } finally {
     connectBtn.classList.remove('loading');
   }
@@ -1126,71 +1496,73 @@ async function disconnect() {
     printerDev = null; printerIf = null; printerEp = null;
   }
   syncButtons();
-  setStatus('Disconnected.');
+  setStatus('m_disconnected');
 }
 
 async function sendBytes(bytes) {
   if (serialPort) return serialWrite(bytes);
   if (ble) return bleWrite(bytes);
-  if (!printerDev) throw new Error('Not connected.');
+  if (!printerDev) throw new Error(t('m_not_connected'));
   const CHUNK = 4096;
   for (let i = 0; i < bytes.length; i += CHUNK) {
     const slice = bytes.subarray(i, Math.min(i + CHUNK, bytes.length));
     const res = await printerDev.transferOut(printerEp, slice);
-    if (res.status !== 'ok') throw new Error('Transfer status: ' + res.status);
+    if (res.status !== 'ok') throw new Error(t('m_transfer', { s: res.status }));
   }
 }
 
 async function printImage() {
-  if (!sourceImage)  { setStatus('Pick an image first.', 'warn'); return; }
-  if (!isConnected()) { setStatus('Connect a printer first.', 'warn'); return; }
+  if (!sourceImage)  { setStatus('m_pick_img', 'warn'); return; }
+  if (!isConnected()) { setStatus('m_connect_first', 'warn'); return; }
   printBtn.classList.add('loading');
   try {
     if (ble && ble.mode === 'cat') {
-      setStatus('Sending image to Bluetooth printer…');
+      setStatus('m_sending_img_bt');
       await catPrintImage();
-      setStatus('Print sent ✓', 'ok');
+      setStatus('m_print_sent', 'ok');
       return;
     }
-    setStatus('Preparing image…');
+    setStatus('m_preparing');
     const payload = buildPrintJob();
-    setStatus(`Sending ${payload.length.toLocaleString()} bytes to printer…`);
+    setStatus('m_sending_bytes', { n: payload.length.toLocaleString(currentNumLocale()) });
     await sendBytes(payload);
-    setStatus('Print sent ✓', 'ok');
-  } catch (err) { setStatus('Print failed: ' + err.message, 'err'); }
+    setStatus('m_print_sent', 'ok');
+  } catch (err) { setStatus('m_print_fail', { msg: err.message }, 'err'); }
   finally { printBtn.classList.remove('loading'); }
 }
 
+function currentNumLocale() { return window.dibowzGetLang() === 'id' ? 'id-ID' : 'en-US'; }
+
 async function testPrint() {
-  if (!isConnected()) { setStatus('Connect a printer first.', 'warn'); return; }
+  if (!isConnected()) { setStatus('m_connect_first', 'warn'); return; }
   testBtn.classList.add('loading');
   try {
-    setStatus('Sending test print…');
+    setStatus('m_test_sending');
     if (ble && ble.mode === 'cat') await catTestPrint();
     else await sendBytes(buildTextTestJob());
-    setStatus('Test sent ✓', 'ok');
-  } catch (err) { setStatus('Test failed: ' + err.message, 'err'); }
+    setStatus('m_test_sent', 'ok');
+  } catch (err) { setStatus('m_test_fail', { msg: err.message }, 'err'); }
   finally { testBtn.classList.remove('loading'); }
 }
 
 async function cutOnly() {
   if (!isConnected()) return;
-  if (ble && ble.mode === 'cat') { setStatus('Cat printers have no cutter — tear the paper off.', 'warn'); return; }
+  if (ble && ble.mode === 'cat') { setStatus('m_cat_nocut', 'warn'); return; }
   try {
     await sendBytes(concatBytes(cmdFeed(parseInt(feedLines.value, 10) || 0), cmdCutFeed(3)));
-    setStatus('Cut command sent ✓', 'ok');
-  } catch (err) { setStatus('Cut failed: ' + err.message, 'err'); }
+    setStatus('m_cut_sent', 'ok');
+  } catch (err) { setStatus('m_cut_fail', { msg: err.message }, 'err'); }
 }
 
 function downloadBin() {
-  if (!sourceImage) { setStatus('Pick an image first.', 'warn'); return; }
+  if (!sourceImage) { setStatus('m_pick_img', 'warn'); return; }
   const payload = buildPrintJob();
   const blob = new Blob([payload], { type: 'application/octet-stream' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = 'dibowz-print-job.bin';
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  setStatus(`Downloaded dibowz-print-job.bin (${payload.length.toLocaleString()} bytes).`, 'ok');
+  setStatus('m_downloaded', { n: payload.length.toLocaleString(currentNumLocale()) }, 'ok');
 }
 
 connectBtn.addEventListener('click', connect);
@@ -1243,9 +1615,9 @@ window.dibowzLoadImageSrc = (src, name) => {
     emptyPrev.style.display = 'none';
     renderPreview();
     document.dispatchEvent(new CustomEvent('dibowz:image', { detail: { name: name || 'Saved image' } }));
-    setStatus('Loaded ' + (name || 'saved image') + ' from this device (' + img.naturalWidth + '×' + img.naturalHeight + ').', 'ok');
+    setStatus('m_saved_loaded', { name: name || t('m_saved_image'), w: img.naturalWidth, h: img.naturalHeight }, 'ok');
   };
-  img.onerror = () => setStatus('Could not read that saved image.', 'err');
+  img.onerror = () => setStatus('m_saved_read_fail', 'err');
   img.src = src;
 };
 window.dibowzExportImageBlob = () => new Promise((resolve) => {
@@ -1262,7 +1634,7 @@ window.dibowzExportImageBlob = () => new Promise((resolve) => {
 });
 
 if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in navigator)) {
-  setStatus('⚠️ This browser does not expose WebUSB, Web Serial, or Web Bluetooth. Open this file in Chrome, Edge, or Brave.', 'warn');
+  setStatus('m_no_api', 'warn');
 }
 
 })();
@@ -1271,6 +1643,7 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
 <script>
 /* On-device print presets and favourite images (localStorage + IndexedDB). */
 (function () {
+  var t = function (k, v) { return window.dibowzT(k, v); };
   var LAST_KEY = 'dibowz:last';
   var PRESET_KEY = 'dibowz:presets';
   var DB_NAME = 'dibowz';
@@ -1290,6 +1663,8 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     baud: '9600'
   };
 
+  var LANG_KEY = 'dibowz:lang';
+
   function storageOk() {
     try {
       var k = 'dibowz:probe';
@@ -1304,6 +1679,10 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
   }
   function writeJSON(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
   function say(msg) { var el = document.getElementById('device-status'); if (el) el.textContent = msg || ''; }
+  function sayKey(key, vars) { say(t(key, vars)); }
+  var lastSayKey = null, lastSayVars = null;
+  function sayTracked(key, vars) { lastSayKey = key; lastSayVars = vars || null; sayKey(key, vars); }
+  document.addEventListener('dibowz:lang', function () { if (lastSayKey) sayKey(lastSayKey, lastSayVars); });
   function currentSettings() { return window.dibowzGetSettings ? window.dibowzGetSettings() : null; }
 
   function saveLast(extra) {
@@ -1313,7 +1692,7 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     var prev = readJSON(LAST_KEY, {}) || {};
     if (!settings.printerType && prev.printerType) settings.printerType = prev.printerType;
     if (extra && extra.printerType) settings.printerType = extra.printerType;
-    try { writeJSON(LAST_KEY, settings); } catch (e) { say('This browser refused to store settings.'); }
+    try { writeJSON(LAST_KEY, settings); } catch (e) { sayTracked('m_refuse_store'); }
   }
   function restoreLast() {
     var last = readJSON(LAST_KEY, null);
@@ -1325,9 +1704,9 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     if (!el) return;
     last = last || readJSON(LAST_KEY, null);
     var type = last && last.printerType;
-    if (type === 'usb') el.textContent = 'Last connection on this device: USB.';
-    else if (type === 'ble') el.textContent = 'Last connection on this device: Bluetooth.';
-    else if (type === 'serial') el.textContent = 'Last connection on this device: Serial / COM port.';
+    if (type === 'usb') el.textContent = t('m_last_usb');
+    else if (type === 'ble') el.textContent = t('m_last_ble');
+    else if (type === 'serial') el.textContent = t('m_last_serial');
     else el.textContent = '';
     var usb = document.getElementById('connect-btn');
     var ble = document.getElementById('ble-btn');
@@ -1336,6 +1715,7 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     if (ble) ble.classList.toggle('is-last', type === 'ble');
     if (ser) ser.classList.toggle('is-last', type === 'serial');
   }
+  document.addEventListener('dibowz:lang', function () { showPrinterMemory(null); renderPresets(); renderFavs(lastFavRows); });
 
   function listPresets() {
     var list = readJSON(PRESET_KEY, []);
@@ -1349,7 +1729,8 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     if (!list.length) {
       var empty = document.createElement('li');
       empty.className = 'preset-empty';
-      empty.textContent = 'No named presets yet.';
+      empty.setAttribute('data-i18n', 'preset_empty');
+      empty.textContent = t('preset_empty');
       ul.appendChild(empty);
       return;
     }
@@ -1360,15 +1741,15 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
       apply.addEventListener('click', function () {
         if (window.dibowzApplySettings) window.dibowzApplySettings(p.settings || {});
         saveLast();
-        say('Applied preset “' + p.name + '”.');
+        sayTracked('m_applied_preset', { name: p.name });
       });
       var remove = document.createElement('button');
-      remove.type = 'button'; remove.className = 'btn btn-secondary'; remove.textContent = 'Remove';
+      remove.type = 'button'; remove.className = 'btn btn-secondary'; remove.textContent = t('btn_remove');
       remove.addEventListener('click', function () {
         var next = listPresets().filter(function (item) { return item.id !== p.id; });
         try { writeJSON(PRESET_KEY, next); } catch (e) {}
         renderPresets();
-        say('Removed preset “' + p.name + '”.');
+        sayTracked('m_removed_preset', { name: p.name });
       });
       li.append(apply, remove);
       ul.appendChild(li);
@@ -1377,20 +1758,20 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
   function savePreset() {
     var input = document.getElementById('preset-name');
     var name = input ? input.value.trim() : '';
-    if (!name) { say('Type a name for this preset.'); if (input) input.focus(); return; }
+    if (!name) { sayTracked('m_type_preset'); if (input) input.focus(); return; }
     var settings = currentSettings();
     if (!settings) return;
     var list = listPresets();
     var existing = list.find(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
     if (existing) { existing.settings = settings; existing.savedAt = Date.now(); }
     else {
-      if (list.length >= MAX_PRESETS) { say('You can keep ' + MAX_PRESETS + ' presets.'); return; }
+      if (list.length >= MAX_PRESETS) { sayTracked('m_max_presets', { n: MAX_PRESETS }); return; }
       list.push({ id: String(Date.now()), name: name, settings: settings, savedAt: Date.now() });
     }
-    try { writeJSON(PRESET_KEY, list); } catch (e) { say('Could not save preset.'); return; }
+    try { writeJSON(PRESET_KEY, list); } catch (e) { sayTracked('m_save_preset_fail'); return; }
     if (input) input.value = '';
     renderPresets();
-    say('Saved preset “' + name + '” on this device.');
+    sayTracked('m_saved_preset', { name: name });
   }
 
   var openConnection = null;
@@ -1424,16 +1805,18 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     });
   }
   var favUrls = [];
+  var lastFavRows = [];
   function revokeFavs() { favUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); favUrls = []; }
   function renderFavs(rows) {
     var ul = document.getElementById('fav-list');
     if (!ul) return;
+    lastFavRows = rows || [];
     revokeFavs();
     ul.replaceChildren();
     if (!rows.length) {
       var empty = document.createElement('li');
       empty.className = 'preset-empty';
-      empty.textContent = 'No favourite images yet.';
+      empty.textContent = t('fav_empty');
       ul.appendChild(empty);
       return;
     }
@@ -1447,9 +1830,9 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
       use.append(img, label);
       use.addEventListener('click', function () {
         if (window.dibowzLoadImageSrc) window.dibowzLoadImageSrc(url, row.name);
-        say('Loaded “' + row.name + '” from this device.');
+        sayTracked('m_loaded_device', { name: row.name });
       });
-      var remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn-secondary'; remove.textContent = 'Remove';
+      var remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn-secondary'; remove.textContent = t('btn_remove');
       remove.addEventListener('click', function () {
         openDb().then(function (db) {
           return new Promise(function (resolve, reject) {
@@ -1457,7 +1840,7 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
             tx.objectStore(DB_STORE).delete(row.id);
             tx.oncomplete = resolve; tx.onerror = reject;
           });
-        }).then(refreshFavs).catch(function () { say('Could not remove that image.'); });
+        }).then(refreshFavs).catch(function () { sayTracked('m_remove_img_fail'); });
       });
       li.append(use, remove);
       ul.appendChild(li);
@@ -1469,19 +1852,19 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     return idbAll().then(renderFavs).catch(function () {
       ul.replaceChildren();
       var li = document.createElement('li'); li.className = 'preset-empty';
-      li.textContent = 'This browser cannot store images on the device.';
+      li.textContent = t('m_cant_store_img');
       ul.appendChild(li);
     });
   }
   function saveFavourite() {
     var input = document.getElementById('fav-name');
     var name = input && input.value.trim();
-    if (!window.dibowzHasImage || !window.dibowzHasImage()) { say('Pick an image first.'); return; }
-    if (!name) { say('Type a name for this image.'); if (input) input.focus(); return; }
+    if (!window.dibowzHasImage || !window.dibowzHasImage()) { sayTracked('m_pick_first'); return; }
+    if (!name) { sayTracked('m_type_img_name'); if (input) input.focus(); return; }
     window.dibowzExportImageBlob().then(function (blob) {
-      if (!blob) { say('Could not read that image.'); return null; }
+      if (!blob) { sayTracked('m_read_img_fail'); return null; }
       return idbAll().then(function (rows) {
-        if (rows.length >= MAX_FAVS) { say('You can keep ' + MAX_FAVS + ' favourite images.'); return null; }
+        if (rows.length >= MAX_FAVS) { sayTracked('m_max_favs', { n: MAX_FAVS }); return null; }
         return openDb().then(function (db) {
           return new Promise(function (resolve, reject) {
             var tx = db.transaction(DB_STORE, 'readwrite');
@@ -1493,12 +1876,12 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     }).then(function (ok) {
       if (!ok) return;
       if (input) input.value = '';
-      say('Saved “' + name + '” on this device.');
+      sayTracked('m_saved_fav', { name: name });
       return refreshFavs();
-    }).catch(function () { say('Could not save that image.'); });
+    }).catch(function () { sayTracked('m_save_img_fail'); });
   }
   function forgetStorage() {
-    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('dibowz:') === 0) localStorage.removeItem(k); }); } catch (e) {}
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('dibowz:') === 0 && k !== LANG_KEY) localStorage.removeItem(k); }); } catch (e) {}
     return dropDb().then(function () {
       window.dibowzPrinterType = '';
       if (window.dibowzApplySettings) window.dibowzApplySettings(DEFAULTS);
@@ -1506,12 +1889,12 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
       renderPresets();
       return refreshFavs();
     }).then(function () {
-      say('Forgot presets, favourite images, and remembered settings.');
+      sayTracked('m_forgot');
     });
   }
 
   function init() {
-    if (!storageOk()) say('This browser is blocking local storage. Printing still works.');
+    if (!storageOk()) sayTracked('m_no_ls');
     else restoreLast();
     renderPresets();
     refreshFavs();
@@ -1526,7 +1909,7 @@ if (!('usb' in navigator) && !('serial' in navigator) && !('bluetooth' in naviga
     var btn = document.getElementById('forget-all'), dlg = document.getElementById('forget-dialog');
     if (btn) btn.addEventListener('click', function () {
       if (dlg && typeof dlg.showModal === 'function') { dlg.returnValue = ''; dlg.showModal(); }
-      else if (window.confirm('Delete all saved data from this browser?')) forgetStorage();
+      else if (window.confirm(t('m_confirm_delete'))) forgetStorage();
     });
     if (dlg) dlg.addEventListener('close', function () { if (dlg.returnValue === 'forget') forgetStorage(); dlg.returnValue = ''; });
     var saveBtn = document.getElementById('preset-save');
